@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ሒሳብ 6ኛ ክፍል — ምዕራፍ 1 ማጠቃለያ ፈተና</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        /* Custom progress bar transition */
+        .progress-bar-transition {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header/Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-100 flex items-center justify-center">
+                    <i class="fa-solid fa-calculator text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-slate-900 text-sm sm:text-lg tracking-tight">ሒሳብ 6ኛ ክፍል</h1>
+                    <p class="text-[10px] sm:text-xs text-indigo-600 font-semibold tracking-wider uppercase">የኢትዮጵያ ሥርዓተ ትምህርት</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Countdown Timer Container -->
+                <div id="timer" class="flex items-center space-x-1 font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg text-xs sm:text-sm">
+                    <i class="fa-regular fa-clock text-rose-500 animate-spin"></i>
+                    <span>Time: 30:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 flex flex-col justify-center">
+        
+        <!-- SCREEN 1: Registration & Introduction -->
+        <section id="registration-screen" class="bg-white rounded-3xl border border-slate-100 shadow-xl p-6 sm:p-10 transition-all duration-500 transform scale-100">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="bg-emerald-50 text-emerald-700 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3">ምዕራፍ 1 ሞዴል ማጠቃለያ ፈተና</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2 leading-tight">የሙሉ ቁጥሮች ተካፋይነት</h2>
+                <p class="text-slate-500 text-sm sm:text-base">Divisibility of Whole Numbers (ገጽ 1 - 38) | በአጠቃላይ 30 ጥያቄዎች</p>
+                <div class="h-1 w-20 bg-indigo-500 rounded-full mx-auto mt-4"></div>
+            </div>
+
+            <!-- Quiz Guidelines Card -->
+            <div class="bg-indigo-50/60 border border-indigo-100/50 rounded-2xl p-4 sm:p-5 mb-8 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                <h3 class="font-bold text-indigo-900 text-sm flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-circle-info"></i> መመሪያዎች (Instructions)
+                </h3>
+                <p class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span> ፈተናውን ለመጨረስ 30 ደቂቃ ይሰጥዎታል። ጊዜው ሲያልቅ በራስ-ሰር ይዘጋል።</p>
+                <p class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span> እያንዳንዱ ጥያቄ ትክክለኛውን መልስ ከመረጡ በኋላ ማብራሪያውን ያሳያል።</p>
+                <p class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span> ፈተናውን ከጨረሱ በኋላ ውጤቱን ለጋሪው መምህር በኢሜል መላክ ይችላሉ።</p>
+            </div>
+
+            <!-- Validation/Identity Form -->
+            <form id="registration-form" onsubmit="startQuiz(event)" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-name" class="block text-slate-700 text-xs sm:text-sm font-bold mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-regular fa-user text-indigo-500"></i> ሙሉ ስም (Full Name) <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="student-name" required placeholder="የተማሪውን ሙሉ ስም ያስገቡ" 
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label for="student-id" class="block text-slate-700 text-xs sm:text-sm font-bold mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-regular fa-id-card text-indigo-500"></i> መለያ ቁጥር (ID Number) <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="student-id" required placeholder="የመለያ ቁጥር ያስገቡ" 
+                               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <!-- Start Action Button -->
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-indigo-200 hover:shadow-indigo-300 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 mt-8 btn-bounce">
+                    <span>ፈተናውን ጀምር</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- SCREEN 2: Dynamic Interactive Quiz Screen (Hidden by default) -->
+        <section id="quiz-screen" class="hidden bg-white rounded-3xl border border-slate-100 shadow-xl p-5 sm:p-8 flex flex-col justify-between transition-all duration-500">
+            
+            <!-- Progress Status Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-500 mb-2">
+                    <span class="text-indigo-600 flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check"></i> ክፍል፦ <span id="section-title" class="font-extrabold">ተጋማሸ እና ኢ-ተጋማሽ ቁጥሮች</span>
+                    </span>
+                    <span class="bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full text-xs">
+                        ጥያቄ <span id="current-question-idx">1</span> ከ 30
+                    </span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="quiz-progress-fill" class="bg-indigo-600 h-full progress-bar-transition" style="width: 3.33%;"></div>
+                </div>
+            </div>
+
+            <!-- Question and Content Render Box -->
+            <div id="question-box" class="mb-6 sm:mb-8">
+                <!-- Target for dynamic javascript inject -->
+                <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
+                    <!-- Text injected by Javascript -->
+                </h3>
+                
+                <!-- Options Grid Container -->
+                <div id="options-grid" class="grid grid-cols-1 gap-3 sm:gap-4">
+                    <!-- Interactive option elements injected by JS -->
+                </div>
+            </div>
+
+            <!-- Explanation & Correct Answer Block (Shown instantly after clicking) -->
+            <div id="feedback-explanation" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6 text-sm transform transition-all duration-300">
+                <div class="flex items-start gap-3">
+                    <div id="feedback-icon-container" class="p-1.5 rounded-lg flex items-center justify-center mt-0.5">
+                        <i id="feedback-icon" class="fa-solid"></i>
+                    </div>
+                    <div class="flex-grow space-y-2">
+                        <h4 id="feedback-status-title" class="font-extrabold text-sm tracking-wide">
+                            <!-- Injected Status -->
+                        </h4>
+                        <!-- Concept & Solution Details -->
+                        <div class="text-slate-600 text-xs sm:text-sm leading-relaxed space-y-2">
+                            <p class="font-bold text-slate-800">ትምህርታዊ ማብራሪያ (Conceptual Explanation):</p>
+                            <p id="explanation-text" class="bg-white p-3 rounded-xl border border-slate-100 italic">
+                                <!-- Explanation text in Amharic -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls Footer -->
+            <div class="flex justify-between items-center border-t border-slate-100 pt-5 sm:pt-6 gap-3">
+                <button id="back-btn" onclick="goToPrevQuestion()" disabled
+                        class="bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm py-3 px-4 sm:px-5 rounded-xl border border-slate-200 transition-all flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none btn-bounce">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span>ወደኋላ (Back)</span>
+                </button>
+
+                <button id="skip-btn" onclick="goToNextQuestion()"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm py-3 px-4 sm:px-5 rounded-xl transition-all flex items-center gap-1.5 btn-bounce">
+                    <span>ዝለል (Skip)</span>
+                    <i class="fa-solid fa-forward"></i>
+                </button>
+
+                <button id="next-submit-btn" onclick="handleNavigationOrSubmit()"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm py-3 px-5 sm:px-6 rounded-xl shadow-md shadow-indigo-100 hover:shadow-indigo-200 transition-all flex items-center gap-2 btn-bounce">
+                    <span id="next-btn-text">ቀጣይ ጥያቄ</span>
+                    <i id="next-btn-icon" class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: Dashboard, Teacher View, & Email Submission Portal -->
+        <section id="results-screen" class="hidden bg-white rounded-3xl border border-slate-100 shadow-xl p-5 sm:p-10 transition-all duration-500">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <div id="medal-icon-container" class="w-16 h-16 bg-amber-50 text-amber-500 rounded-full mx-auto flex items-center justify-center text-3xl shadow-lg mb-4 animate-bounce">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">የፈተና ውጤት ማጠቃለያ</h2>
+                <p class="text-slate-500 text-xs sm:text-sm">Grade 6 Divisibility of Whole Numbers Complete Exam Report</p>
+            </div>
+
+            <!-- Score Cards Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                <div class="bg-indigo-50/50 rounded-2xl p-4 border border-indigo-100/50 text-center">
+                    <span class="text-xs text-slate-500 font-semibold block mb-1">ጠቅላላ ውጤት</span>
+                    <p class="text-xl sm:text-2xl font-extrabold text-indigo-700"><span id="metric-score">0</span> / 30</p>
+                </div>
+                <div class="bg-emerald-50/50 rounded-2xl p-4 border border-emerald-100/50 text-center">
+                    <span class="text-xs text-slate-500 font-semibold block mb-1">የመቶኛ ውጤት</span>
+                    <p id="metric-percentage" class="text-xl sm:text-2xl font-extrabold text-emerald-700">0%</p>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 text-center">
+                    <span class="text-xs text-slate-500 font-semibold block mb-1">የፈጀው ጊዜ</span>
+                    <p id="metric-time" class="text-xl sm:text-2xl font-extrabold text-slate-700">0:00</p>
+                </div>
+                <div id="status-card" class="bg-amber-50/50 rounded-2xl p-4 border border-amber-100/50 text-center">
+                    <span class="text-xs text-slate-500 font-semibold block mb-1">ውሳኔ (Result)</span>
+                    <p id="metric-status" class="text-xl sm:text-2xl font-extrabold text-amber-700">መካከለኛ</p>
+                </div>
+            </div>
+
+            <!-- Identity Info Box -->
+            <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row justify-between text-xs sm:text-sm text-slate-600 gap-3">
+                <div>
+                    <p><span class="font-bold text-slate-800">የተማሪ ስም:</span> <span id="summary-student-name" class="font-medium">---</span></p>
+                    <p><span class="font-bold text-slate-800">መለያ ቁጥር:</span> <span id="summary-student-id" class="font-medium">---</span></p>
+                </div>
+                <div class="sm:text-right">
+                    <p><span class="font-bold text-slate-800">በትክክል የተመለሱ:</span> <span id="summary-correct" class="font-bold text-emerald-600">0</span></p>
+                    <p><span class="font-bold text-slate-800">የተሳሳቱ/የተዘለሉ:</span> <span id="summary-wrong" class="font-bold text-rose-600">0</span></p>
+                </div>
+            </div>
+
+            <!-- Interactive Actions (Email to Teacher & Save) -->
+            <div class="space-y-3 mb-10">
+                <button onclick="sendResultEmail()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-4 px-6 rounded-2xl shadow-lg shadow-emerald-100 hover:shadow-emerald-200 transition-all flex items-center justify-center gap-2.5 btn-bounce">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>ውጤቱን ለጋሪው መምህር በኢሜይል ላክ (Send Score via Email)</span>
+                </button>
+                <div class="text-center text-[11px] text-slate-400 font-medium">
+                    ኢሜይል መላኪያ አድራሻ: <span class="font-bold text-indigo-500">mesayferedegn2@gmail.com</span>
+                </div>
+            </div>
+
+            <!-- Teacher Notification Portal & Local Dashboard Storage Display -->
+            <div class="border-t border-slate-100 pt-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-chalkboard-user text-indigo-500"></i> መምህር ማሳወቂያ እና መዝገብ (Teacher Dashboard)
+                    </h3>
+                    <button onclick="clearClassRecords()" class="text-rose-500 hover:text-rose-700 font-bold text-xs flex items-center gap-1 transition-all">
+                        <i class="fa-regular fa-trash-can"></i>
+                        <span>መዝገብ አጽዳ</span>
+                    </button>
+                </div>
+                <div class="overflow-x-auto bg-slate-50 border border-slate-100 rounded-2xl">
+                    <table class="w-full text-xs text-left text-slate-500">
+                        <thead class="text-[10px] text-slate-700 uppercase bg-slate-100/50 border-b border-slate-200 font-bold">
+                            <tr>
+                                <th scope="col" class="px-4 py-3">የተማሪ ስም</th>
+                                <th scope="col" class="px-4 py-3">መለያ ቁጥር (ID)</th>
+                                <th scope="col" class="px-4 py-3">ውጤት (Score)</th>
+                                <th scope="col" class="px-4 py-3">መቶኛ (%)</th>
+                                <th scope="col" class="px-4 py-3">የፈጀው ጊዜ</th>
+                                <th scope="col" class="px-4 py-3">ቀን</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-records-body">
+                            <!-- Injected dynamically by LocalStorage processing -->
+                            <tr>
+                                <td colspan="6" class="px-4 py-8 text-center text-slate-400">ምንም መዝገብ የለም። አሁን ፈተናውን ይጨርሱ።</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Error Toast Notification Box (Custom modal wrapper) -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-xl border border-slate-800 text-xs sm:text-sm flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
+            <span id="toast-icon-container" class="bg-rose-500/10 text-rose-400 p-1 rounded-lg">
+                <i class="fa-solid fa-circle-exclamation text-base"></i>
+            </span>
+            <div>
+                <p id="toast-title" class="font-bold text-white"></p>
+                <p id="toast-body" class="text-slate-400 text-[11px] sm:text-xs mt-0.5"></p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="bg-white border-t border-slate-100 py-6 text-center text-[11px] sm:text-xs text-slate-400">
+        <p>© 2026 የኢትዮጵያ ሒሳብ 6ኛ ክፍል ሥርዓተ ትምህርት | የተሟላ ምዕራፍ 1 ፈተና</p>
+    </footer>
+
+    <script>
+        // All 30 extracted questions from grade 6 math textbook Chapter 1
+        const quizData = [
+            {
+                section: "ተጋማሸ እና ኢ-ተጋማሽ ቁጥሮች (Even and Odd Numbers)",
+                question: "1. አንድ ሙሉ ቁጥር ለ 2 ያለ ቀሪ መካፈል የሚችል ከሆነ ቁጥሩ ምን ይባላል?",
+                options: [
+                    { label: "ሀ) ኢ-ተጋማሽ ቁጥር", isCorrect: false },
+                    { label: "ለ) ተጋማሽ ቁጥር", isCorrect: true },
+                    { label: "ሐ) ብቸኛ ቁጥር", isCorrect: false },
+                    { label: "መ) ተተንታኝ ቁጥር", isCorrect: false }
+                ],
+                explanation: "ለ 2 ያለ ቀሪ መካፈል የሚችሉ ሙሉ ቁጥሮች በሙሉ \"ተጋማሽ\" (Even) ይባላሉ፡፡",
+                englishTranslation: "Question 1: If a whole number can be divided by 2 without a remainder, what is it called? Even number."
+            },
+            {
+                section: "ተጋማሸ እና ኢ-ተጋማሽ ቁጥሮች (Even and Odd Numbers)",
+                question: "2. ከሚከተሉት ቁጥሮች ውስጥ የአንድ ቤት ሆሄው 9 በመሆኑ ምክንያት ኢ-ተጋማሽ ቁጥር (Odd Number) የሆነው የትኛው ነው?",
+                options: [
+                    { label: "U) 884,120", isCorrect: false },
+                    { label: "Λ) 102,564", isCorrect: false },
+                    { label: "ሐ) 753,919", isCorrect: true },
+                    { label: "መ) 456,782", isCorrect: false }
+                ],
+                explanation: "753,919 የመጨረሻ ሆሄው 9 ስለሆነ ኢ-ተጋማሽ ነው፡፡ ሌሎቹ በዐ, 4, 2 ያልቃሉ (ተጋማሽ)።",
+                englishTranslation: "Question 2: Which of the following is an odd number because its units digit is 9? The correct answer is 753,919."
+            },
+            {
+                section: "ተጋማሸ እና ኢ-ተጋማሽ ቁጥሮች (Even and Odd Numbers)",
+                question: "3. ማንኛውንም ኢ-ተጋማሽ ቁጥር ለ 2 ስናካፍል ቀሪው ምንጊዜም ስንት ይሆናል?",
+                options: [
+                    { label: "U) 0", isCorrect: false },
+                    { label: "ለ) 1", isCorrect: true },
+                    { label: "ሐ) 2", isCorrect: false },
+                    { label: "መ) 3", isCorrect: false }
+                ],
+                explanation: "ማንኛውም ኢ-ተጋማሽ ቁጥር ለ 2 ሲካፈል ሁልጊዜ ቀሪው 1 ይሆናል፡፡",
+                englishTranslation: "Question 3: When any odd number is divided by 2, what is always the remainder? The answer is 1."
+            },
+            {
+                section: "ተጋማሸ እና ኢ-ተጋማሽ ቁጥሮች (Even and Odd Numbers)",
+                question: "4. ሁለት ተጋማሽ ቁጥሮችን ብንደምር (ለምሳሌ፦ 4 + 6)፣ የምናገኘው ድምር ውጤት ምንጊዜም ምንድን ነው?",
+                options: [
+                    { label: "ሀ) ተጋማሽ ቁጥር", isCorrect: true },
+                    { label: "ለ) ኢ-ተጋማሽ ቁጥር", isCorrect: false },
+                    { label: "ሐ) ብቸኛ ቁጥር", isCorrect: false },
+                    { label: "መ) ዜሮ", isCorrect: false }
+                ],
+                explanation: "ተጋማሽ + ተጋማሽ = ሁልጊዜ ተጋማሽ ቁጥር ይሰጣል (ለምሳሌ 4+6=10)፡፡",
+                englishTranslation: "Question 4: If we add two even numbers, what is always the resulting sum? It is always an even number."
+            },
+            {
+                section: "ተጋማሸ እና ኢ-ተጋማሽ ቁጥሮች (Even and Odd Numbers)",
+                question: "5. ሁለት ኢ-ተጋማሽ ቁጥሮችን ብናባዛ (ለምሳሌ፦ 3 × 5)፣ የምናገኘው የብዜት ውጤት ምንጊዜም ምንድን ነው?",
+                options: [
+                    { label: "ሀ) ተጋማሽ ቁጥር", isCorrect: false },
+                    { label: "ለ) ኢ-ተጋማሽ ቁጥር", isCorrect: true },
+                    { label: "ሐ) ተተንታኝ ቁጥር ብቻ", isCorrect: false },
+                    { label: "መ) ዜሮ", isCorrect: false }
+                ],
+                explanation: "ኢ-ተጋማሽ × ኢ-ተጋማሽ = ሁልጊዜ ኢ-ተጋማሽ ቁጥር ይሰጣል (ለምሳሌ 3 × 5 = 15)።",
+                englishTranslation: "Question 5: If we multiply two odd numbers, what is always the product? It is always an odd number."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "6. አንድ ሙሉ ቁጥር በ 3 ያለ ቀሪ መካፈል እንዲችል የሆሄያቱ ድምር ምን መሆን አለበት?",
+                options: [
+                    { label: "ሀ) ተጋማሽ መሆን አለበት", isCorrect: false },
+                    { label: "ለ) በ 3 ተካፋይ መሆን አለበት", isCorrect: true },
+                    { label: "ሐ) በ 9 ማለቅ አለበት", isCorrect: false },
+                    { label: "መ) የአንድ ቤት ሆሄው 3 መሆን አለበት", isCorrect: false }
+                ],
+                explanation: "የአንድ ቁጥር ሆሄያት ድምር በ 3 የሚካፈል ከሆነ ቁጥሩ በ 3 ያለ ቀሪ ይካፈለል፡፡",
+                englishTranslation: "Question 6: For a whole number to be divisible by 3, what must the sum of its digits be? It must be divisible by 3."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "7. ከሚከተሉት ቁጥሮች ውስጥ በ 3 ያለ ቀሪ መካፈል የሚችለው (ተካፋይ የሆነው) የትኛው ነው?",
+                options: [
+                    { label: "ሀ) 124 (የሆሄያት ድምር 7)", isCorrect: false },
+                    { label: "ለ) 235 (የሆሄያት ድምር 10)", isCorrect: false },
+                    { label: "ሐ) 456 (የሆሄያት ድምር 15)", isCorrect: true },
+                    { label: "መ) 701 (የሆሄያት ድምር 8)", isCorrect: false }
+                ],
+                explanation: "456 የሆሄያት ድምር 4+5+6 = 15 ነው። 15 በ 3 ስለሚካፈል 456 በ 3 ተካፋይ ነው፡፡",
+                englishTranslation: "Question 7: Which of the following numbers is divisible by 3? 456, because the sum of its digits is 15."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "8. አንድ ሙሉ ቁጥር በ 4 ያለ ቀሪ መካፈል የሚችለው የመጨረሻዎቹ ሁለት ሆሄያት (የአንድና የአስር ቤት) የሰሩት ቁጥር ምን ሲሆን ነው?",
+                options: [
+                    { label: "ሀ) በ 4 ተካፋይ ሲሆን ወይም 00 ሲሆን", isCorrect: true },
+                    { label: "ለ) ተጋማሽ ሲሆን ብቻ", isCorrect: false },
+                    { label: "ሐ) በ 2 ሲካፈል ብቻ", isCorrect: false },
+                    { label: "መ) በ 4 ሲያልቅ ብቻ", isCorrect: false }
+                ],
+                explanation: "المጨረሻዎቹ ሁለት ሆሄያት በ 4 የሚካፈሉ ከሆኑ ወይም \"00\" ከሆኑ ቁጥሩ በ 4 ይካፈለል፡፡",
+                englishTranslation: "Question 8: A whole number is divisible by 4 if its last two digits form a number that is what? Divisible by 4 or ends in double zero."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "9. ቁጥር 5,724 የመጨረሻ ሁለት ሆሄያቱ 24 በመሆናቸው እና 24 ÷ 4 = 6 ስለሆነ ቁጥሩ በ 4 ተካፋይ ነው። ከሚከተሉት ውስጥ በ 4 ተካፋይ ያልሆነው የትኛው ነው?",
+                options: [
+                    { label: "U) 1,200", isCorrect: false },
+                    { label: "ለ) 3,416", isCorrect: false },
+                    { label: "ሐ) 9,834", isCorrect: true },
+                    { label: "መ) 5,648", isCorrect: false }
+                ],
+                explanation: "9,834 የመጨረሻ ሁለት ሆሄያት 34 ሲሆን፣ 34 ለ 4 ያለ ቀሪ አይካፈልም (ቀሪው 2 ነው)።",
+                englishTranslation: "Question 9: Based on the rule, which of the following numbers is not divisible by 4? 9,834, because 34 is not divisible by 4."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "10. የአንድ ሙሉ ቁጥር የአንድ ቤት ሆሄው 0 ወይም 5 ከሆነ፣ ያ ቁጥር ምንጊዜም በየትኛው ቁጥር ያለ ቀሪ ይካፈላል?",
+                options: [
+                    { label: "ሀ) በ 3", isCorrect: false },
+                    { label: "ለ) በ 4", isCorrect: false },
+                    { label: "ሐ) በ 5", isCorrect: true },
+                    { label: "መ) በ 6", isCorrect: false }
+                ],
+                explanation: "በ 5 የመጨረሻ ሆሄያቸው ዐ ወይም 5 የሆኑ ቁጥሮች በሙሉ ያለቀሪ ይካፈለሉ።",
+                englishTranslation: "Question 10: If a whole number ends with 0 or 5, it is always divisible by which number? Divisible by 5."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "11. አንድ ቁጥር በ 6 ያለ ቀሪ እንዲካፈል ምን ማሟላት አለበት?",
+                options: [
+                    { label: "ሀ) በ 2 እና በ 3 በተመሳሳይ ጊዜ ተካፋይ መሆን አለበት", isCorrect: true },
+                    { label: "ለ) በ 5 መካፈል አለበት", isCorrect: false },
+                    { label: "ሐ) በ 9 መካፈል አለበት", isCorrect: false },
+                    { label: "መ) ኢ-ተጋማሽ ቁጥር መሆን አለበት", isCorrect: false }
+                ],
+                explanation: "አንድ ቁጥር በ 6 እንዲካፈል በ 2 (ተጋማሽ መሆን) እና በ 3 (የሆሄያት ድምር በ3 መካፈል) አለበት፡፡",
+                englishTranslation: "Question 11: What criteria must a number meet to be divisible by 6? It must be divisible by both 2 and 3 simultaneously."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "12. ከሚከተሉት ቁጥሮች ውስጥ በ 6 ያለ ቀሪ ሊካፈል የሚችለው የትኛው ነው?",
+                options: [
+                    { label: "ሀ) 213 (በ3 ይካፈላል ግን ተጋማሽ አይደለም)", isCorrect: false },
+                    { label: "ለ) 420 (ተጋማሽ ነው፣ የሆሄያት ድምር 6 ስለሆነ በ3ም ይካፈለል)", isCorrect: true },
+                    { label: "ሐ) 502 (ተጋማሽ ነው ግን በ3 አይካፈልም)", isCorrect: false },
+                    { label: "መ) 111 (በ3 ይካፈላል ግን ተጋማሽ አይደለም)", isCorrect: false }
+                ],
+                explanation: "420 ተጋማሽ ነው፣ ሆሄያቱ (4+2+0=6) በ 3 ስለሚካፈል በ 6 ሙሉ በሙሉ ይካፈለል፡፡",
+                englishTranslation: "Question 12: Which of the following numbers is divisible by 6? 420, because it is even and the sum of its digits is divisible by 3."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "13. አንድ ሙሉ ቁጥር በ 9 ያለ ቀሪ መካፈል የሚችለው መቼ ነው?",
+                options: [
+                    { label: "ሀ) የአንድ ቤት ሆሄው 9 ሲሆን ብቻ", isCorrect: false },
+                    { label: "ለ) የሆሄያቱ ድምር በ 9 ተካፋይ ሲሆን", isCorrect: true },
+                    { label: "ሐ) ቁጥሩ በ 2 ሲካፈል ብቻ", isCorrect: false },
+                    { label: "መ) የሆሄያቱ ድምር 3 ሲሆን", isCorrect: false }
+                ],
+                explanation: "የአንድ ቁጥር ሆሄያት ድምር በ 9 የሚካፈል ከሆነ ቁጥሩ በ 9 ይካፈለል፡፡",
+                englishTranslation: "Question 13: When is a whole number divisible by 9? When the sum of its digits is divisible by 9."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "14. የቁጥር 81,405 የሆሄያት ድምር 8+1+4+0+5=18 ነው። 18 በ 9 ስለሚካፈል ቁጥሩ በ 9 ይካፈላል። ከሚከተሉት ውስጥ በ 9 ተካፋይ የሆነው ሌላው ቁጥር የትኛው ነው?",
+                options: [
+                    { label: "U) 90,123", isCorrect: false },
+                    { label: "ለ) 45,603", isCorrect: true },
+                    { label: "ሐ) 12,345", isCorrect: false },
+                    { label: "መ) 78,911", isCorrect: false }
+                ],
+                explanation: "45,603 የሆሄያት ድምር 4+5+6+0+3 = 18 ነው፡፡ 18 በ 9 ስለሚካፈል ቁጥሩ ተካፋይ ነው፡፡",
+                englishTranslation: "Question 14: Which of the following is another number divisible by 9? 45,603, because the sum of its digits is 18."
+            },
+            {
+                section: "የተካፋይነት ደንቦች (Divisibility Rules)",
+                question: "15. አንድ ሙሉ ቁጥር በ 10 ያለ ቀሪ መካፈል የሚችለው የአንድ ቤት ሆሄው ምን ሲሆን ብቻ ነው?",
+                options: [
+                    { label: "U) 5", isCorrect: false },
+                    { label: "ለ) 0", isCorrect: true },
+                    { label: "ሐ) 1", isCorrect: false },
+                    { label: "መ) 2", isCorrect: false }
+                ],
+                explanation: "በ 10 ያለ ቀሪ መካፈል የሚችሉት የአንድ ቤት ሆሄያቸው 0 የሆኑ ቁጥሮች ብቻ ናቸው፡፡",
+                englishTranslation: "Question 15: A whole number is divisible by 10 if and only if its units digit is what? It must be 0."
+            },
+            {
+                section: "አካፋዮች እና ብዜቶች (Factors and Multiples)",
+                question: "16. ለአንድ ሙሉ ቁጥር ''ሀ'' ሌላ ሙሉ ቁጥር ''ለ'' ቀሪ በሌለው ሁኔታ ማካፈል ቢችል፣ ''ለ'' ለ ''ሀ'' ምኑ ይባላል?",
+                options: [
+                    { label: "ሀ) ብዜት", isCorrect: false },
+                    { label: "ለ) አካፋይ (ትንት)", isCorrect: true },
+                    { label: "ሐ) ድምር", isCorrect: false },
+                    { label: "መ) ቀሪ ቁጥር", isCorrect: false }
+                ],
+                explanation: "ያለ ቀሪ የሚያካፍል ቁጥር አካፋይ ወይም ትንት (Factor) ይባላል፡፡",
+                englishTranslation: "Question 16: If a whole number B divides a whole number A without a remainder, what is B called relative to A? A factor."
+            },
+            {
+                section: "አካፋዮች እና ብዜቶች (Factors and Multiples)",
+                question: "17. ከሚከተሉት ውስጥ የ 18 አካፋዮች (Factors) የሆኑት ቁጥሮች ስብስብ የትኛው ነው?",
+                options: [
+                    { label: "ሀ) 1 2 3 6 9 18", isCorrect: true },
+                    { label: "ለ) 1 2 4 8 18", isCorrect: false },
+                    { label: "ሐ) 3 6 12 18", isCorrect: false },
+                    { label: "መ) 0 18 36", isCorrect: false }
+                ],
+                explanation: "የ18 አካፋዮች 1, 2, 3, 6, 9, 18 ናቸው፡፡ (ምክንያቱም 18 = 1x18, 2x9, 3x6)",
+                englishTranslation: "Question 17: Which set contains all the factors of 18? The correct set is 1, 2, 3, 6, 9, and 18."
+            },
+            {
+                section: "አካፋዮች እና ብዜቶች (Factors and Multiples)",
+                question: "18. አንድን ሙሉ ቁጥር በሌሎች ሙሉ ቁጥሮች (1፣ 2፣ 3...) እያባዛን የምናገኛቸው ውጤቶች ምን ይባላሉ?",
+                options: [
+                    { label: "ሀ) አካፋዮች", isCorrect: false },
+                    { label: "ለ) ብዜቶች (Multiples)", isCorrect: true },
+                    { label: "ሐ) ብቸኛ ትንት", isCorrect: false },
+                    { label: "መ) እኩልታዎች", isCorrect: false }
+                ],
+                explanation: "አንድን ቁጥር በሙሉ ቁጥሮች እያባዙ ማግኘት \"ብዜት\" (Multiple) ይባላል፡፡",
+                englishTranslation: "Question 18: What are the products called when we multiply a whole number by other integers? They are called multiples."
+            },
+            {
+                section: "አካፋዮች እና ብዜቶች (Factors and Multiples)",
+                question: "19. ከሚከተሉት ውስጥ የመጀመሪያዎቹ አምስት የ 6 ብዜቶች በትክክል የተቀመጡት የትኛው ላይ ነው?",
+                options: [
+                    { label: "U) 1 2 3 4 6", isCorrect: false },
+                    { label: "ለ) 6 12 18 24 30", isCorrect: true },
+                    { label: "ሐ) 0 1 2 3 6", isCorrect: false },
+                    { label: "መ) 6 16 26 36 46", isCorrect: false }
+                ],
+                explanation: "የ 6 የመጀመሪያዎቹ አምስት ብዜቶች 6, 12, 18, 24, 30 ናቸው፡፡",
+                englishTranslation: "Question 19: Which list represents the first five multiples of 6? 6, 12, 18, 24, and 30."
+            },
+            {
+                section: "አካፋዮች እና ብዜቶች (Factors and Multiples)",
+                question: "20. ከሚከተሉት ቁጥሮች ውስጥ የ 15 አካፋይም (Factor) የ 5 ብዜትም (Multiple) የሆነው ቁጥር የትኛው ነው?",
+                options: [
+                    { label: "U) 3", isCorrect: false },
+                    { label: "ለ) 5", isCorrect: true },
+                    { label: "ሐ) 10", isCorrect: false },
+                    { label: "መ) 20", isCorrect: false }
+                ],
+                explanation: "5 የ 15 አካፋይ ነው (15÷5=3) እንዲሁም የ 5 ብዜት ነው (5x1=5)፡፡",
+                englishTranslation: "Question 20: Which of the following is both a factor of 15 and a multiple of 5? The correct answer is 5."
+            },
+            {
+                section: "ብቸኛና ተተንታኝ ቁጥሮች (Prime and Composite Numbers)",
+                question: "21. ከሁለት በላይ (3 እና ከዚያ በላይ) አካፋዮች ያሉት ሙሉ ቁጥር ምን ይባላል?",
+                options: [
+                    { label: "ሀ) ብቸኛ ቁጥር (Prime Number)", isCorrect: false },
+                    { label: "ለ) ተተንታኝ ቁጥር (Composite Number)", isCorrect: true },
+                    { label: "ሐ) ኢ-ተጋማሽ ቁጥር", isCorrect: false },
+                    { label: "መ) የጋራ ብዜት", isCorrect: false }
+                ],
+                explanation: "ከሁለት በላይ አካፋዮች ያሉት ቁጥር ተተንታኝ ቁጥር (Composite Number) ይባላል፡፡",
+                englishTranslation: "Question 21: What is a whole number that has more than two factors called? A composite number."
+            },
+            {
+                section: "ብቸኛና ተተንታኝ ቁጥሮች (Prime and Composite Numbers)",
+                question: "22. ከሚከተሉት ቁጥሮች ውስጥ ብቸኛ ቁጥር (Prime Number) የሆነው የትኛው ነው?",
+                options: [
+                    { label: "U) 4 (አካፋዮች፦ 1, 2, 4)", isCorrect: false },
+                    { label: "ለ) 9 (አካፋዮች፦ 1, 3, 9)", isCorrect: false },
+                    { label: "ሐ) 13 (አካፋዮች፦ 1, 13)", isCorrect: true },
+                    { label: "መ) 15 (አካፋዮች፦ 1, 3, 5, 15)", isCorrect: false }
+                ],
+                explanation: "13 አካፋዮቹ 1 እና 13 ብቻ ስለሆኑ ብቸኛ ቁጥር (Prime Number) ነው፡፡",
+                englishTranslation: "Question 22: Which of the following is a prime number? 13, because its only factors are 1 and itself."
+            },
+            {
+                section: "ብቸኛና ተተንታኝ ቁጥሮች (Prime and Composite Numbers)",
+                question: "23. በተጋማሽ ቁጥሮች (Even Numbers) ውስጥ የሚገኘው አንድና ብቸኛው ''ብቸኛ ቁጥር\" (Prime Number) የትኛው ነው?",
+                options: [
+                    { label: "U) 0", isCorrect: false },
+                    { label: "ለ) 2", isCorrect: true },
+                    { label: "ሐ) 4", isCorrect: false },
+                    { label: "መ) 6", isCorrect: false }
+                ],
+                explanation: "2 ብቸኛው ተጋማሽ የሆነ ብቸኛ ቁጥር (Even Prime Number) ነው፡፡ ሌሎቹ ብቸኛ ቁጥሮች በሙሉ ኢ-ተጋማሽ ናቸው፡፡",
+                englishTranslation: "Question 23: What is the only even number that is also a prime number? The number 2."
+            },
+            {
+                section: "ብቸኛና ተተንታኝ ቁጥሮች (Prime and Composite Numbers)",
+                question: "24. አንድን ተተንታኝ ቁጥር በብቸኛ ቁጥሮች ማባዛት ውጤት ብቻ አድርጎ መግለጽ ምን ይባላል?",
+                options: [
+                    { label: "ሀ) ማካፈል", isCorrect: false },
+                    { label: "ለ) ብቸኛ ትንትን (Prime Factorization)", isCorrect: true },
+                    { label: "ሐ) ታላቅ የጋራ አካፋይ", isCorrect: false },
+                    { label: "መ) የተካፋይነት ደንብ", isCorrect: false }
+                ],
+                explanation: "ቁጥሮችን በብቸኛ ቁጥሮች አባዢነት መበተን \"ብቸኛ ትንትን\" (Prime Factorization) ይባላል።",
+                englishTranslation: "Question 24: Expressing a composite number as a product of prime numbers is called what? Prime factorization."
+            },
+            {
+                section: "ብቸኛና ተተንታኝ ቁጥሮች (Prime and Composite Numbers)",
+                question: "25. የቁጥር 30 ትክክለኛው ብቸኛ ትንትን (Prime Factorization) የትኛው ነው?",
+                options: [
+                    { label: "U) 3 × 10", isCorrect: false },
+                    { label: "ለ) 5 × 6", isCorrect: false },
+                    { label: "ሐ) 2 × 3 × 5", isCorrect: true },
+                    { label: "መ) 1 × 30", isCorrect: false }
+                ],
+                explanation: "2፣ 3 እና 5 ብቸኛ ቁጥሮች ሲሆኑ 2x3x5 = 30 ትክክለኛውን ትንትን ይሰጣሉ፡፡",
+                englishTranslation: "Question 25: What is the correct prime factorization of the number 30? The correct answer is 2 times 3 times 5."
+            },
+            {
+                section: "ታላቅ የጋራ አካፋይ እና ትንሽ የጋራ ብዜት (GCF and LCM)",
+                question: "26. የሁለትና ከዚያ በላይ ቁጥሮች የጋራ አካፋዮች ውስጥ ትልቁ ቁጥር ምን ተብሎ ይጠራል?",
+                options: [
+                    { label: "ሀ) ትንሹ የጋራ ብዜት (ት.ጋ.ብ)", isCorrect: false },
+                    { label: "ለ) ታላቅ የጋራ አካፋይ (ታ.ጋ.አ)", isCorrect: true },
+                    { label: "ሐ) ብቸኛ ትንትን", isCorrect: false },
+                    { label: "መ) ሙሉ አካፋይ", isCorrect: false }
+                ],
+                explanation: "ትልቁ የጋራ አካፋይ ታላቅ የጋራ አካፋይ (ታ.ጋ.አ / GCF) ይባላል፡፡",
+                englishTranslation: "Question 26: What is the largest common factor of two or more numbers called? Greatest Common Factor."
+            },
+            {
+                section: "ታላቅ የጋራ አካፋይ እና ትንሽ የጋራ ብዜት (GCF and LCM)",
+                question: "27. የ 16 እና የ 24 ታላቁ የጋራ አካፋይ (ታ.ጋ.አ / GCF) ስንት ነው?",
+                options: [
+                    { label: "U) 2", isCorrect: false },
+                    { label: "ለ) 4", isCorrect: false },
+                    { label: "ሐ) 8", isCorrect: true },
+                    { label: "መ) 48", isCorrect: false }
+                ],
+                explanation: "የ 16 አካፋዮች (1,2,4,8,16) እና የ 24 አካፋዮች (1,2,3,4,6,8,12,24) የጋራ ትልቁ 8 ነው፡፡",
+                englishTranslation: "Question 27: What is the Greatest Common Factor of 16 and 24? The answer is 8."
+            },
+            {
+                section: "ታላቅ የጋራ አካፋይ እና ትንሽ የጋራ ብዜት (GCF and LCM)",
+                question: "28. የሁለትና ከዚያ በላይ ቁጥሮች የጋራ ብዜቶች ውስጥ ከዜሮ ውጪ ያለው ትንሹ ቁጥር ምን ይባላል?",
+                options: [
+                    { label: "ሀ) ታላቅ የጋራ አካፋይ (ታ.ጋ.አ)", isCorrect: false },
+                    { label: "ለ) ትንሹ የጋራ ብዜት (ት.ጋ.ብ / LCM)", isCorrect: true },
+                    { label: "ሐ) ብቸኛ ቁጥር", isCorrect: false },
+                    { label: "መ) ድምር ውጤት", isCorrect: false }
+                ],
+                explanation: "ከዜሮ ውጪ ያለው ትንሹ የጋራ ብዜት ትንሹ የጋራ ብዜት (ት.ጋ.ብ / LCM) ይባላል፡፡",
+                englishTranslation: "Question 28: What is the smallest non-zero common multiple of two or more numbers called? Least Common Multiple."
+            },
+            {
+                section: "ታላቅ የጋራ አካፋይ እና ትንሽ የጋራ ብዜት (GCF and LCM)",
+                question: "29. የ 4 እና የ 10 ትንሹ የጋራ ብዜት (ት.ጋ.ብ / LCM) ስንት ነው?",
+                options: [
+                    { label: "U) 2", isCorrect: false },
+                    { label: "ለ) 10", isCorrect: false },
+                    { label: "ሐ) 20", isCorrect: true },
+                    { label: "መ) 40", isCorrect: false }
+                ],
+                explanation: "የ 4 ብዜቶች (4,8,12,16,20...) እና የ 10 ብዜቶች (10,20,30...) ትንሹ የጋራ ቁጥር 20 ነው፡፡",
+                englishTranslation: "Question 29: What is the Least Common Multiple of 4 and 10? The answer is 20."
+            },
+            {
+                section: "ታላቅ የጋራ አካፋይ እና ትንሽ የጋራ ብዜት (GCF and LCM)",
+                question: "30. ሁለት መብራቶች በየ 6 ሰከንድ እና በየ 9 ሰከንድ ልዩነት ይበራሉ። ሁለቱም መብራቶች በአንድ ላይ ከበሩ ከስንት ሰከንድ በኋላ ነው እንደገና አብረው የሚበሩት?",
+                options: [
+                    { label: "ሀ) 3 ሰከንድ", isCorrect: false },
+                    { label: "ለ) 15 ሰከንድ", isCorrect: false },
+                    { label: "ሐ) 18 ሰከንድ", isCorrect: true },
+                    { label: "መ) 54 ሰከንድ", isCorrect: false }
+                ],
+                explanation: "የ 6 እና የ 9 ትንሹ የጋራ ብዜት (ት.ጋ.ብ) 18 ስለሆነ ከ 18 ሰከንድ በኋላ አብረው ይበራሉ፡፡",
+                englishTranslation: "Question 30: Two lights flash at intervals of 6 and 9 seconds. After how many seconds will they flash together again? After 18 seconds."
+            }
+        ];
+
+        // Global quiz engine states
+        let currentQuestionIdx = 0;
+        let studentName = "";
+        let studentId = "";
+        let answersState = Array(30).fill(null); // stores index of selected option or null
+        let isAnswered = Array(30).fill(false); // tracks if question feedback has been shown
+        let timerInterval = null;
+        let totalSeconds = 1800; // 30 minutes in seconds
+        let secondsElapsed = 0;
+
+        window.onload = function() {
+            // Load and render existing local class storage files/records
+            updateTeacherRecordsView();
+            // Stop timer animation initially
+            document.getElementById("timer").classList.add("opacity-50");
+        };
+
+        // START THE QUIZ
+        function startQuiz(event) {
+            event.preventDefault();
+            
+            studentName = document.getElementById("student-name").value.trim();
+            studentId = document.getElementById("student-id").value.trim();
+
+            if (!studentName || !studentId) {
+                showToast("ስህተት (Error)", "እባክዎን ስምዎን እና መለያ ቁጥርዎን በትክክል ያስገቡ።");
+                return;
+            }
+
+            // Transition screens smoothly
+            document.getElementById("registration-screen").classList.add("hidden");
+            const quizScreen = document.getElementById("quiz-screen");
+            quizScreen.classList.remove("hidden");
+            quizScreen.classList.add("animate-fade-in");
+
+            // Activate and start timer
+            document.getElementById("timer").classList.remove("opacity-50");
+            startTimer();
+
+            // Render first question
+            renderQuestion();
+        }
+
+        // TIMER IMPLEMENTATION (30 minutes countdown)
+        function startTimer() {
+            const timerEl = document.querySelector("#timer span");
+            timerInterval = setInterval(() => {
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerExpiredAutoSubmit();
+                    return;
+                }
+                totalSeconds--;
+                secondsElapsed++;
+                
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                timerEl.textContent = `Time: ${minutes}m ${seconds < 10 ? '0' : ''}${seconds}s`;
+            }, 1000);
+        }
+
+        // AUTO-SUBMIT WHEN TIMEOUT REACHED
+        function timerExpiredAutoSubmit() {
+            showToast("ጊዜ አልቋል! (Time Expired)", "የፈተና ሰዓትዎ ስላለቀ መልስዎ በራስ-ሰር ተመዝግቧል።");
+            submitQuizResults();
+        }
+
+        function renderQuestion() {
+            const currentQuestion = quizData[currentQuestionIdx];
+            
+            // Set dynamic header metrics
+            document.getElementById("current-question-idx").textContent = currentQuestionIdx + 1;
+            document.getElementById("section-title").textContent = currentQuestion.section;
+            
+            // Adjust quiz top progress bar
+            const progressPercent = ((currentQuestionIdx + 1) / 30) * 100;
+            document.getElementById("quiz-progress-fill").style.width = `${progressPercent}%`;
+
+            // Adjust Back Button status
+            document.getElementById("back-btn").disabled = currentQuestionIdx === 0;
+
+            // Injected Text for Question
+            document.getElementById("question-text").textContent = currentQuestion.question;
+
+            // Render Options list
+            const optionsGrid = document.getElementById("options-grid");
+            optionsGrid.innerHTML = ""; // reset previous view
+
+            currentQuestion.options.forEach((opt, idx) => {
+                const optButton = document.createElement("button");
+                optButton.className = "w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 flex justify-between items-center text-sm font-medium btn-bounce focus:outline-none";
+                
+                // Content construction
+                optButton.innerHTML = `
+                    <span>${opt.label}</span>
+                    <span class="icon-status hidden"><i class="fa-solid text-sm"></i></span>
+                `;
+
+                // Set button states based on if this question was already answered
+                if (isAnswered[currentQuestionIdx]) {
+                    // Lock other clicks
+                    optButton.disabled = true;
+                    const selectedIdx = answersState[currentQuestionIdx];
+
+                    if (idx === selectedIdx) {
+                        if (opt.isCorrect) {
+                            applyOptionStyle(optButton, "correct");
+                        } else {
+                            applyOptionStyle(optButton, "wrong");
+                        }
+                    } else if (opt.isCorrect) {
+                        applyOptionStyle(optButton, "correct-fallback");
+                    } else {
+                        applyOptionStyle(optButton, "neutral-locked");
+                    }
+                } else {
+                    // Setup interactive mouse and touch events
+                    optButton.className += " border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/20 text-slate-800 bg-white";
+                    optButton.onclick = () => selectOption(idx);
+                }
+
+                optionsGrid.appendChild(optButton);
+            });
+
+            // Adjust explanation visibility
+            const feedbackBox = document.getElementById("feedback-explanation");
+            if (isAnswered[currentQuestionIdx]) {
+                const selectedIdx = answersState[currentQuestionIdx];
+                const selectedOpt = currentQuestion.options[selectedIdx];
+                showFeedbackBlock(selectedOpt ? selectedOpt.isCorrect : false, currentQuestion.explanation);
+            } else {
+                feedbackBox.classList.add("hidden");
+            }
+
+            // Set text label for the primary dynamic action navigation button
+            const nextBtnText = document.getElementById("next-btn-text");
+            const nextBtnIcon = document.getElementById("next-btn-icon");
+            if (currentQuestionIdx === 29) {
+                nextBtnText.textContent = "ጨርስና አስገባ";
+                nextBtnIcon.className = "fa-solid fa-square-check";
+            } else {
+                nextBtnText.textContent = "ቀጣይ ጥያቄ";
+                nextBtnIcon.className = "fa-solid fa-arrow-right";
+            }
+        }
+
+        function applyOptionStyle(button, type) {
+            const iconSpan = button.querySelector(".icon-status");
+            const icon = iconSpan.querySelector("i");
+            iconSpan.classList.remove("hidden");
+
+            if (type === "correct") {
+                button.className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold flex justify-between items-center text-sm focus:outline-none";
+                icon.className = "fa-solid fa-circle-check text-emerald-600 text-lg";
+            } else if (type === "wrong") {
+                button.className = "w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold flex justify-between items-center text-sm focus:outline-none";
+                icon.className = "fa-solid fa-circle-xmark text-rose-600 text-lg";
+            } else if (type === "correct-fallback") {
+                button.className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50/50 text-emerald-900 flex justify-between items-center text-sm opacity-90 focus:outline-none";
+                icon.className = "fa-solid fa-circle-check text-emerald-500 text-base";
+            } else {
+                button.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/50 text-slate-400 flex justify-between items-center text-sm cursor-not-allowed focus:outline-none";
+            }
+        }
+
+        // HANDLE INSTANT SELECTION FEEDBACK
+        function selectOption(selectedIdx) {
+            if (isAnswered[currentQuestionIdx]) return;
+
+            answersState[currentQuestionIdx] = selectedIdx;
+            isAnswered[currentQuestionIdx] = true;
+
+            const currentQuestion = quizData[currentQuestionIdx];
+            const chosenOption = currentQuestion.options[selectedIdx];
+
+            // Re-render immediately to lock and display instant feedback & explanations
+            renderQuestion();
+        }
+
+        // SHOW THE EXPLANATION ALERT BLOCK
+        function showFeedbackBlock(isCorrect, explanationText) {
+            const feedbackBox = document.getElementById("feedback-explanation");
+            const iconContainer = document.getElementById("feedback-icon-container");
+            const icon = document.getElementById("feedback-icon");
+            const statusTitle = document.getElementById("feedback-status-title");
+            const explParagraph = document.getElementById("explanation-text");
+
+            feedbackBox.classList.remove("hidden");
+            explParagraph.textContent = explanationText;
+
+            if (isCorrect) {
+                iconContainer.className = "p-2 rounded-xl flex items-center justify-center mt-0.5 bg-emerald-100 text-emerald-700 shadow-sm";
+                icon.className = "fa-solid fa-circle-check text-lg";
+                statusTitle.className = "font-extrabold text-sm tracking-wide text-emerald-800";
+                statusTitle.textContent = "ትክክል ነዎት! (Correct!)";
+            } else {
+                iconContainer.className = "p-2 rounded-xl flex items-center justify-center mt-0.5 bg-rose-100 text-rose-700 shadow-sm";
+                icon.className = "fa-solid fa-circle-xmark text-lg";
+                statusTitle.className = "font-extrabold text-sm tracking-wide text-rose-800";
+                statusTitle.textContent = "የተሳሳተ መልስ! (Incorrect!)";
+            }
+        }
+
+        // NAVIGATION: Go to Next Question (Skip)
+        function goToNextQuestion() {
+            if (currentQuestionIdx < 29) {
+                currentQuestionIdx++;
+                renderQuestion();
+            }
+        }
+
+        // NAVIGATION: Go to Previous Question (Back)
+        // Highly critical per requirements
+        function goToPrevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                renderQuestion();
+            }
+        }
+
+        // MULTI-ACTION CORE NAVIGATION / FINAL SUBMIT
+        function handleNavigationOrSubmit() {
+            if (currentQuestionIdx === 29) {
+                // If on final item, triggers Submit dashboard
+                submitQuizResults();
+            } else {
+                goToNextQuestion();
+            }
+        }
+
+        function toggleNarratorSetting() {
+            isNarratorEnabled = !isNarratorEnabled;
+            const statusLabel = document.getElementById("narrator-status");
+            const toggleBtn = document.getElementById("toggle-voice-btn");
+            
+            if (isNarratorEnabled) {
+                statusLabel.textContent = "ON";
+                toggleBtn.className = "bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium text-xs py-1.5 px-3 rounded-full flex items-center gap-1.5 transition-all border border-indigo-200/50";
+                showToast("Narrator Enabled", "The British Accent golden voice will read questions automatically.");
+            } else {
+                statusLabel.textContent = "OFF";
+                toggleBtn.className = "bg-slate-100 hover:bg-slate-200 text-slate-500 font-medium text-xs py-1.5 px-3 rounded-full flex items-center gap-1.5 transition-all border border-slate-200";
+                window.speechSynthesis.cancel(); // kill active speech immediately
+                showToast("Narrator Muted", "Audio guidance is paused.");
+            }
+        }
+
+        // READ CURRENT QUESTION WITH GOLDEN VOICE BRITISH ACCENT
+        function narrateCurrentQuestion() {
+            if (!('speechSynthesis' in window)) return;
+            
+            window.speechSynthesis.cancel(); // Stop active voices
+            const currentQuestion = quizData[currentQuestionIdx];
+            
+            // Create narrative text based on internal english translation properties
+            const speakText = currentQuestion.englishTranslation;
+            const utterance = new SpeechSynthesisUtterance(speakText);
+            
+            // Apply Golden Voice configuration
+            utterance.rate = 0.88; // Majestic slow rate
+            utterance.pitch = 1.05; // Friendly clear pitch
+            
+            // Filter browser voices for high-quality British Accent (en-GB)
+            const voices = window.speechSynthesis.getVoices();
+            const britishVoice = voices.find(v => v.lang.startsWith('en-GB') && v.name.includes('Google')) ||
+                                 voices.find(v => v.lang.startsWith('en-GB')) ||
+                                 voices.find(v => v.lang.startsWith('en'));
+                                 
+            if (britishVoice) {
+                utterance.voice = britishVoice;
+            }
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // INSTANT AUDIO ORAL FEEDBACK FOR EXTRA ENGAGEMENT
+        function speakInstantFeedback(isCorrect, explanation) {
+            if (!isNarratorEnabled || !('speechSynthesis' in window)) return;
+            
+            window.speechSynthesis.cancel();
+            
+            const phrase = isCorrect ? 
+                "Splendid! That is correct." : 
+                "Indeed, that was incorrect. Please review the textbook divisibility guidelines displayed below.";
+                
+            const utterance = new SpeechSynthesisUtterance(phrase);
+            utterance.rate = 0.9;
+            utterance.pitch = 1.05;
+            
+            const voices = window.speechSynthesis.getVoices();
+            const britishVoice = voices.find(v => v.lang.startsWith('en-GB')) || voices[0];
+            if (britishVoice) utterance.voice = britishVoice;
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function submitQuizResults() {
+            clearInterval(timerInterval);
+
+            // Auto calculate final score
+            let correctCount = 0;
+            answersState.forEach((ans, idx) => {
+                if (ans !== null && quizData[idx].options[ans].isCorrect) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = 30 - correctCount;
+            const finalPercentage = Math.round((correctCount / 30) * 100);
+
+            // Time elapsed formatting
+            const minutesElapsed = Math.floor(secondsElapsed / 60);
+            const remainderSeconds = secondsElapsed % 60;
+            const formattedTimeStr = `${minutesElapsed}m ${remainderSeconds < 10 ? '0' : ''}${remainderSeconds}s`;
+
+            // Pass / Fail assessment
+            let passStatusText = "መካከለኛ";
+            let statusBadgeClass = "bg-amber-50 text-amber-700 text-center rounded-2xl p-4 border border-amber-100 text-center";
+            if (finalPercentage >= 85) {
+                passStatusText = "ከፍተኛ የላቀ (Excellent)";
+                statusBadgeClass = "bg-emerald-50 text-emerald-700 text-center rounded-2xl p-4 border border-emerald-100 text-center";
+            } else if (finalPercentage >= 50) {
+                passStatusText = "አልፈዋል (Pass)";
+                statusBadgeClass = "bg-indigo-50 text-indigo-700 text-center rounded-2xl p-4 border border-indigo-100 text-center";
+            } else {
+                passStatusText = "አልፏል / ደካማ (Fail)";
+                statusBadgeClass = "bg-rose-50 text-rose-700 text-center rounded-2xl p-4 border border-rose-100 text-center";
+            }
+
+            // Update Metrics
+            document.getElementById("metric-score").textContent = correctCount;
+            document.getElementById("metric-percentage").textContent = `${finalPercentage}%`;
+            document.getElementById("metric-time").textContent = formattedTimeStr;
+            
+            const statusCard = document.getElementById("status-card");
+            statusCard.className = statusBadgeClass;
+            document.getElementById("metric-status").textContent = passStatusText;
+
+            // Identity displays
+            document.getElementById("summary-student-name").textContent = studentName;
+            document.getElementById("summary-student-id").textContent = studentId;
+            document.getElementById("summary-correct").textContent = correctCount;
+            document.getElementById("summary-wrong").textContent = wrongCount;
+
+            // Screen switch transition
+            document.getElementById("quiz-screen").classList.add("hidden");
+            const resultsScreen = document.getElementById("results-screen");
+            resultsScreen.classList.remove("hidden");
+            resultsScreen.classList.add("animate-fade-in");
+
+            // Save records to Local storage database for Teacher portal local tracking
+            saveRecordLocally(studentName, studentId, correctCount, finalPercentage, formattedTimeStr);
+        }
+
+        // SAVE REPORT TO LOCAL STORAGE DB
+        function saveRecordLocally(name, id, score, percentage, elapsed) {
+            try {
+                let existingRecords = JSON.parse(localStorage.getItem("grade6_math_records")) || [];
+                
+                const newRecord = {
+                    name: name,
+                    id: id,
+                    score: score,
+                    percentage: percentage,
+                    time: elapsed,
+                    date: new Date().toLocaleDateString()
+                };
+                
+                existingRecords.unshift(newRecord); // push to front
+                localStorage.setItem("grade6_math_records", JSON.stringify(existingRecords));
+                
+                updateTeacherRecordsView();
+            } catch (e) {
+                console.error("Local storage sync error", e);
+            }
+        }
+
+        // RE-RENDER TEACHER VIEW PORTAL
+        function updateTeacherRecordsView() {
+            const tbody = document.getElementById("teacher-records-body");
+            const records = JSON.parse(localStorage.getItem("grade6_math_records")) || [];
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-slate-400">ምንም መዝገብ የለም። አሁን ፈተናውን ይጨርሱ።</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = "";
+            records.forEach(rec => {
+                const tr = document.createElement("tr");
+                tr.className = "border-b border-slate-200/60 hover:bg-slate-100/50 bg-white transition-all";
+                tr.innerHTML = `
+                    <td class="px-4 py-3 font-bold text-slate-900">${rec.name}</td>
+                    <td class="px-4 py-3 font-mono text-slate-600">${rec.id}</td>
+                    <td class="px-4 py-3 text-slate-700">${rec.score} / 30</td>
+                    <td class="px-4 py-3 font-extrabold text-emerald-600">${rec.percentage}%</td>
+                    <td class="px-4 py-3 text-slate-500">${rec.time}</td>
+                    <td class="px-4 py-3 text-slate-400 text-[10px]">${rec.date}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // CLEAR RECORDS
+        function clearClassRecords() {
+            localStorage.removeItem("grade6_math_records");
+            updateTeacherRecordsView();
+            showToast("አጽዳ (Cleared)", "የመምህራን መዝገብ ዳሽቦርድ በስኬት ተጠርጓል!");
+        }
+
+        function sendResultEmail() {
+            const correctCount = document.getElementById("metric-score").textContent;
+            const percentage = document.getElementById("metric-percentage").textContent;
+            const duration = document.getElementById("metric-time").textContent;
+            const status = document.getElementById("metric-status").textContent;
+
+            const targetEmail = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`ሒሳብ 6ኛ ክፍል ምዕራፍ 1 ፈተና - ${studentName} (ID: ${studentId})`);
+            
+            const emailBody = encodeURIComponent(
+                `የተማሪ ውጤት ሪፖርት (Student Exam Report)\n` +
+                `=========================================\n` +
+                `ተማሪ ስም (Student Name): ${studentName}\n` +
+                `መለያ ቁጥር (ID Number): ${studentId}\n` +
+                `የተፈተነው ቀን (Date Examined): ${new Date().toLocaleDateString()}\n\n` +
+                `ውጤት (Final Score): ${correctCount} ከ 30\n` +
+                `የመቶኛ ውጤት (Percentage): ${percentage}\n` +
+                `የፈጀው ጊዜ (Time Taken): ${duration}\n` +
+                `የአልፊነት ሁኔታ (Status/Rank): ${status}\n\n` +
+                `ይህ ፈተና በኢትዮጵያ ሥርዓተ ትምህርት መሠረት የተዘጋጀ ሞዴል ማጠቃለያ ፈተና ሒሳብ 6ኛ ክፍል ምዕራፍ 1 ላይ የተመሠረተ ነው።`
+            );
+
+            // Construct safe native URL scheme
+            const mailtoUrl = `mailto:${targetEmail}?subject=${subject}&body=${emailBody}`;
+            
+            // Execute fallback window allocation
+            window.location.href = mailtoUrl;
+        }
+
+        // UTILITY DISPLAY CUSTOM TOAST NOTIFICATIONS
+        function showToast(title, body) {
+            const toast = document.getElementById("toast");
+            const tTitle = document.getElementById("toast-title");
+            const tBody = document.getElementById("toast-body");
+
+            tTitle.textContent = title;
+            tBody.textContent = body;
+
+            // Slide in animation
+            toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
